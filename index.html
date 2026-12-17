@@ -6,7 +6,7 @@
 <title>Conexão Astral — Descubra Seu Mapa do Destino</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -23,7 +23,7 @@
 html{font-size:16px}
 body{background:var(--bg);color:var(--tx);font-family:var(--fn);font-size:1rem;line-height:1.6;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%}
 #cvs{position:fixed;inset:0;z-index:0;pointer-events:none}
-.nb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;animation:nf 16s ease-in-out infinite}
+.nb{position:fixed;border-radius:50%;pointer-events:none;z-index:0}
 .nb1{width:800px;height:600px;top:-200px;left:-250px;background:radial-gradient(ellipse,rgba(109,40,217,.28),transparent 70%)}
 .nb2{width:700px;height:700px;top:20%;right:-250px;background:radial-gradient(ellipse,rgba(244,114,182,.2),transparent 70%);animation-delay:-5s;animation-direction:reverse}
 .nb3{width:600px;height:400px;bottom:-100px;left:0;background:radial-gradient(ellipse,rgba(251,191,36,.1),transparent 70%);animation-delay:-10s}
@@ -230,6 +230,17 @@ body{background:var(--bg);color:var(--tx);font-family:var(--fn);font-size:1rem;l
 
 @media(max-width:480px){.fcols{grid-template-columns:1fr 1fr}.obox{padding:1.4rem 1rem}.pblock{padding:1.2rem 1rem}}
 @media(max-width:340px){.fcols{grid-template-columns:1fr}}
+
+/* REVELACAO: video da Sofia + amostra com cadeado */
+.sofia-wrap{height:min(62vh,600px);min-height:360px;border-radius:0 0 18px 18px}
+.sofia-wrap .hero-video{object-position:center 25%}
+.role{display:block;text-align:center;font-size:.92rem;color:var(--g);font-weight:700;margin:.2rem 0 1.4rem}
+.corte{font-size:1.04rem;line-height:1.65;color:rgba(245,240,255,.95)}
+.cad{margin-top:.8rem;border:1px dashed rgba(251,191,36,.45);border-radius:12px;padding:.8rem .9rem;text-align:center}
+.cad i{display:block;height:.6rem;border-radius:6px;margin:0 0 .5rem;background:rgba(245,240,255,.22);filter:blur(3px)}
+.cad i:nth-child(2){width:78%;margin-left:auto;margin-right:auto}
+.cad b{font-size:.9rem;color:var(--g3)}
+.conf{display:flex;flex-direction:column;gap:.55rem;margin:1.2rem 0}
 </style>
 
 <!-- Meta Pixel -->
@@ -262,8 +273,8 @@ fbq('track','PageView');
 
     <div class="vid-wrap a1" id="vidWrap">
       <!-- autoplay mudo garantido (sem risco de bloqueio pelo navegador); botão visível para a pessoa ligar o som -->
-      <video class="vidph" id="vidEtapa1" autoplay muted playsinline loop preload="metadata" style="background:#06031A">
-        <source src="etapa1.mp4" type="video/mp4">
+      <video class="vidph" id="vidEtapa1" autoplay muted playsinline loop preload="metadata" poster="media/etapa1-poster.jpg" style="background:#06031A">
+        <source src="media/etapa1-v2.mp4" type="video/mp4">
       </video>
       <button class="vid-snd" id="vidSnd" onclick="toggleSom()">🔇 Ligar som</button>
       <div class="vid-cap" id="vidCap">O universo tem uma mensagem para você</div>
@@ -322,8 +333,8 @@ fbq('track','PageView');
 
     <div class="a3" style="margin:1rem 0 1.4rem;display:flex;justify-content:center">
       <div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid rgba(124,58,237,.35);background:#0d0d1a;width:240px;max-width:70vw;aspect-ratio:9/16">
-        <video id="vidDataConfianca" autoplay muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block;background:#0d0d1a">
-          <source src="data-sofia-mapa-astral.mp4" type="video/mp4">
+        <video id="vidDataConfianca" muted playsinline preload="none" poster="media/data-poster.jpg" style="width:100%;height:100%;object-fit:cover;display:block;background:#0d0d1a">
+          <source src="media/data-v2.mp4" type="video/mp4">
         </video>
         <button type="button" id="btnSom" onclick="toggleSomData()" aria-label="Ativar som" style="position:absolute;bottom:10px;right:10px;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:17px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0">🔇</button>
       </div>
@@ -454,147 +465,61 @@ fbq('track','PageView');
 </div>
 
 <!-- ══════════════════════════════════════
-     TELA REVELAÇÕES — fullscreen, sem scroll
+     TELA REVELAÇÕES — vídeo da Sofia, amostra com cadeado e checkout
 ════════════════════════════════════════ -->
 <div class="sc" id="sr">
-  <canvas id="universoSrCanvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.3"></canvas>
-  <div style="position:relative;z-index:1">
   <div class="hdr"><span class="logo">✦ Conexão Astral</span></div>
-  <div class="w" style="padding-top:1.2rem;padding-bottom:2.5rem">
+  <div class="hero-video-wrap sofia-wrap" id="vidWrapOferta">
+    <video class="hero-video" id="vidOferta" controls playsinline preload="none" poster="media/sofia-poster.jpg" style="background:#000" onended="mostrarReplayOferta()">
+      <source src="media/sofia-v2.mp4" type="video/mp4">
+    </video>
+    <button class="vid-snd" id="vidSndOferta" onclick="toggleSomOferta()">🔊 Som ligado</button>
+    <button class="vid-replay" id="vidReplayOferta" onclick="replayVidOferta()" style="display:none">↻ Assistir de novo</button>
+  </div>
+  <div class="hero-cta-wrap">
+    <a class="btn btn-gold" href="https://pay.cakto.com.br/36op3gz" style="font-size:1.05rem">QUERO MEU MAPA COMPLETO — R$97 →</a>
+    <div class="hero-sub">🛡️ 7 dias de garantia · Pix ou cartão</div>
+  </div>
 
-    <div class="a1" style="text-align:center;margin-bottom:.5rem">
-      <div class="nvchip" style="width:76px;height:76px;margin-bottom:.6rem">
+  <div class="w" style="padding-top:.6rem;padding-bottom:3rem">
+    <span class="role">↓ Role e veja o começo da sua revelação</span>
+
+    <div style="text-align:center;margin-bottom:1.1rem">
+      <h2 style="font-family:var(--dp);font-size:clamp(1.3rem,5vw,1.65rem);font-weight:900;line-height:1.25;margin-bottom:.6rem"><span id="rNome">Você</span>, isto é só um pedacinho do seu mapa</h2>
+      <p style="font-size:.98rem;color:var(--mu);line-height:1.6">Seu número é apenas a porta de entrada. O que ele significa na sua vida está nas partes que ainda estão fechadas.</p>
+      <div class="nvchip" style="width:76px;height:76px;margin:.9rem auto 0">
         <span class="nvnum" id="rNV" style="font-size:2.3rem">7</span>
         <span class="nvlbl">Nº de Vida</span>
       </div>
-      <h2 style="font-family:var(--dp);font-size:clamp(1.3rem,4.8vw,1.65rem);font-weight:900;line-height:1.2">
-        <span id="rNome">Você</span>, suas revelações estão prontas
-      </h2>
     </div>
 
-    <!-- mini-headline: avisa que o mapa COMPLETO revela muito mais -->
-    <p style="text-align:center;font-size:.82rem;color:var(--g);font-weight:700;letter-spacing:.02em;margin-bottom:1.1rem">
-      Você viu só uma parte das suas revelações. O restante está no seu mapa completo.
-    </p>
+    <div id="revealCards" style="margin-bottom:1rem"></div>
 
-    <!-- 3 revelações gratuitas — ganchos de identificação -->
-    <div id="revealCards" class="a2" style="margin-bottom:.9rem"></div>
+    <p style="text-align:center;font-size:1.02rem;font-weight:700;line-height:1.55;margin-bottom:.9rem">As frases param justamente onde começa a resposta. Quer ler até o fim?</p>
+    <a class="btn btn-gold" href="https://pay.cakto.com.br/36op3gz" style="font-size:1.08rem;padding:1.1rem">🔓 ABRIR MEU MAPA COMPLETO — R$97 →</a>
 
-    <!-- Ponte pós-cards: essas são só 3, o mapa completo tem muito mais -->
-    <p style="text-align:center;font-size:.92rem;color:rgba(245,240,255,.92);font-weight:600;line-height:1.6;margin-bottom:.9rem">
-      Essas 3 revelações são só a porta de entrada. Enquanto você lê, talvez já esteja percebendo que elas tocam em algo que você sente há muito tempo — e é exatamente isso que seu mapa completo explica: <strong>por que isso acontece, desde quando, e o que muda quando você enxerga o padrão.</strong> Quanto mais você se permite ver, mais leve fica o próximo passo.
-    </p>
-
-    <!-- CTA explícito após os ganchos gratuitos — sinal limpo pro pixel -->
-    <div class="a5">
-      <p style="text-align:center;font-size:.95rem;color:var(--g3);font-weight:800;line-height:1.5;letter-spacing:.01em;margin-bottom:.9rem;background:linear-gradient(135deg,rgba(251,191,36,.14),rgba(245,158,11,.08));border:1px solid rgba(251,191,36,.45);border-radius:14px;padding:.9rem 1rem">
-        ⚠️ O que vem a seguir pode incomodar um pouco de tão certeiro — e é por isso que vale a pena ver. Seu mapa completo mostra por que esse padrão se repete no seu relacionamento, onde está o bloqueio com seu dinheiro, qual é sua aptidão profissional real e pra onde aponta seu propósito de vida. Se eu fosse você, eu não deixava isso fechado.
-      </p>
-      <button class="btn btn-gold" onclick="irOferta()" style="font-size:1.05rem;padding:1.1rem">
-        ACESSAR MEU MAPA COMPLETO →
-      </button>
-      <p style="text-align:center;font-size:.77rem;color:var(--fa);margin-top:.5rem">Seu mapa personalizado chega hoje mesmo, em alguns instantes, por e-mail e WhatsApp</p>
+    <div class="conf">
+      <div class="gar-badge"><div class="gar-badge-icon">🛡️</div><div class="gar-badge-txt"><strong>7 dias</strong> de garantia<br>Não gostou? Devolvemos o valor.</div></div>
+      <div class="oque-chip"><span class="em">📩</span><span>Entrega em PDF no seu e-mail e WhatsApp, hoje mesmo</span></div>
+      <div class="oque-chip"><span class="em">🔒</span><span>Pagamento seguro pela Cakto, no Pix ou cartão</span></div>
+      <div class="oque-chip"><span class="em">✨</span><span>Pagamento único, sem mensalidade</span></div>
     </div>
+
+    <p class="sec-label">O que vem no seu mapa</p>
+    <div class="oque-grid">
+      <div class="oque-chip"><span class="em">🎭</span><span>Quem você é por trás da máscara do dia a dia</span></div>
+      <div class="oque-chip"><span class="em">💰</span><span>A raiz do que trava seu dinheiro</span></div>
+      <div class="oque-chip"><span class="em">🔁</span><span>Por que você repete o mesmo padrão</span></div>
+      <div class="oque-chip"><span class="em">🔢</span><span>Sua numerologia: destino, alma e sorte</span></div>
+      <div class="oque-chip"><span class="em">📅</span><span>Seus próximos 12 meses, mês a mês</span></div>
+    </div>
+
+    <div style="margin-top:1.4rem">
+      <div class="faqitem"><div class="faqq">Como recebo meu mapa?</div><div class="faqa">Em PDF, no e-mail e no WhatsApp que você informou, hoje mesmo, personalizado com os seus dados.</div></div>
+      <div class="faqitem"><div class="faqq">E se eu não gostar?</div><div class="faqa">Você tem 7 dias para pedir o dinheiro de volta.</div></div>
+    </div>
+    <a class="btn btn-gold" href="https://pay.cakto.com.br/36op3gz" style="font-size:1.05rem;margin-top:1.1rem">QUERO MEU MAPA — R$97 →</a>
   </div>
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════
-     TELA OFERTA — vídeo primeiro, CTA sem rolar a tela
-════════════════════════════════════════ -->
-<div class="sc" id="soferta" style="position:relative">
-  <canvas id="universoOfertaCanvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0;transition:opacity 1s"></canvas>
-  <div style="position:relative;z-index:1">
-
-    <!-- Vídeo no topo — nada aparece antes dele -->
-    <div class="hero-video-wrap" id="vidWrapOferta">
-      <div class="hero-logo">✦ Conexão Astral</div>
-      <video class="hero-video" id="vidOferta" controls playsinline preload="metadata" style="background:#000" onerror="handleVidOfertaError()" onended="mostrarReplayOferta()">
-        <source src="WhatsApp%20Video%202026-09-21%20at%2015.09.26.mp4" type="video/mp4">
-      </video>
-      <button class="vid-snd" id="vidSndOferta" onclick="toggleSomOferta()">🔊 Som ligado</button>
-      <button class="vid-replay" id="vidReplayOferta" onclick="replayVidOferta()" style="display:none">↻ Assistir de novo</button>
-    </div>
-
-    <!-- CTA logo abaixo do vídeo — visível sem precisar rolar -->
-    <div class="hero-cta-wrap a1">
-      <a class="btn btn-gold" href="https://pay.cakto.com.br/36op3gz" id="chkBtn" style="font-size:1.08rem">
-        Sim, eu quero meu mapa por R$97,00
-      </a>
-      <div class="hero-sub">💚 Pix ou cartão · chega hoje mesmo, em alguns instantes, no e-mail e WhatsApp</div>
-    </div>
-
-    <!-- ↓ Abaixo da dobra — pra quem quiser rolar e entender mais ↓ -->
-    <div class="w" style="padding-top:1.6rem;padding-bottom:4rem">
-
-      <div class="urgbox a2">
-        🔓 Sua revelação ficou aberta: finalize agora e receba hoje mesmo, em alguns instantes, o seu mapa completo, personalizado com o que você preencheu, por R$97,00.
-      </div>
-
-      <a class="btn btn-gold a2" href="https://pay.cakto.com.br/36op3gz" style="margin-top:.9rem;font-size:1.05rem">
-        Sim, eu quero meu mapa por R$97,00
-      </a>
-
-      <div class="gar-badge a3" style="margin-top:1.1rem">
-        <div class="gar-badge-icon">🛡️</div>
-        <div class="gar-badge-txt"><strong>7 dias</strong> de garantia total<br>Não gostou? Devolvemos tudo.</div>
-      </div>
-
-      <div class="obox a3" style="margin-top:1.3rem">
-        <div style="text-align:center;margin-bottom:.9rem">
-          <div class="otag">Seu mapa revela</div>
-        </div>
-        <div class="oque-grid">
-          <div class="oque-chip"><span class="em">🎭</span><span>Quem você é por trás da máscara do dia a dia</span></div>
-          <div class="oque-chip"><span class="em">💰</span><span>A raiz do que trava seu dinheiro e sua paz</span></div>
-          <div class="oque-chip"><span class="em">🔁</span><span>Por que você repete sempre o mesmo padrão</span></div>
-          <div class="oque-chip"><span class="em">🔢</span><span>Sua Numerologia: destino, alma e sorte</span></div>
-          <div class="oque-chip"><span class="em">📅</span><span>Seus próximos 12 meses, mês a mês</span></div>
-        </div>
-
-        <div class="pblock" style="margin-top:1.2rem">
-          <div class="pdist">
-            <div class="pde" style="text-decoration:none;opacity:.85">Pagamento único · sem mensalidade</div>
-            <div class="pmain">
-              <span class="pcur">R$</span>
-              <span class="pval">97</span>
-              <span class="pcents">,00</span>
-            </div>
-            <div class="economia">Mapa Astral + Numerologia completos · 7 dias de garantia</div>
-          </div>
-        </div>
-
-        <div class="entrega-box">
-          <div class="entrega-icon">⚡</div>
-          <div class="entrega-txt"><strong>Chega hoje mesmo, em alguns instantes</strong>, no e-mail e no WhatsApp, personalizado com as informações que você preencheu.</div>
-        </div>
-      </div>
-
-      <!-- Prova social — 1, direta, bem compacta -->
-      <div style="margin-top:1.3rem">
-        <p class="sec-label">O que outras mulheres dizem</p>
-        <div class="dep a3">
-          <div class="dep-stars">★★★★★</div>
-          <div class="dep-txt">"O mapa mostrou meu padrão com uma precisão que me deixou sem fôlego."</div>
-          <div class="dep-who">Patricia M., 41 — Goiânia</div>
-        </div>
-      </div>
-
-      <!-- Terceiro CTA -->
-      <div style="margin-top:1.2rem">
-        <a class="btn btn-gold" href="https://pay.cakto.com.br/36op3gz" style="font-size:1.05rem">
-          Sim, eu quero meu mapa por R$97,00
-        </a>
-      </div>
-
-      <!-- FAQ mínimo -->
-      <div style="margin-top:1.6rem">
-        <div class="faqitem"><div class="faqq">Como recebo meu mapa?</div><div class="faqa">Por e-mail e WhatsApp, hoje mesmo, em alguns instantes, em PDF personalizado com as informações que você preencheu.</div></div>
-        <div class="faqitem"><div class="faqq">E se eu não gostar?</div><div class="faqa">7 dias de garantia. Devolvemos tudo, sem perguntas.</div></div>
-      </div>
-    </div>
-  </div>
-  </div><!-- /z-index wrapper -->
 </div>
 
 <script>
@@ -819,7 +744,7 @@ function goData(){
   const nome=document.getElementById('fn1').value.trim();
   if(!nome){document.getElementById('fn1').classList.add('err');document.getElementById('fn1').focus();return;}
   document.getElementById('fn1').classList.remove('err');
-  px('Etapa2_Nome',{nome:nome});
+  px('Etapa2_Nome');
   show('s2');
   const vidConf=document.getElementById('vidDataConfianca');
   if(vidConf){
@@ -848,7 +773,7 @@ function toggleSomOferta(){
   const b=document.getElementById('vidSndOferta');
   if(!v)return;
   v.muted=!v.muted;
-  if(!v.muted)v.play().catch(()=>{});
+  if(!v.muted){if(!v.dataset.ouviu){v.dataset.ouviu='1';v.currentTime=0;}v.play().catch(()=>{});}
   if(b)b.textContent=v.muted?'🔇 Ativar som':'🔊 Som ligado';
 }
 // Tenta autoplay COM SOM por padrão (pedido da Ju). Se o navegador bloquear
@@ -858,9 +783,7 @@ function tentarAutoplaySomOferta(){
   const v=document.getElementById('vidOferta');
   const b=document.getElementById('vidSndOferta');
   if(!v)return;
-  // Garante que começa do início: a seção "soferta" fica com display:none
-  // até o usuário chegar nela, então o vídeo NUNCA deve ser iniciado antes
-  // disso (ver irOferta() — é o único lugar que deve chamar esta função).
+  // Só é chamada quando a tela de revelações fica visível
   try{v.currentTime=0;}catch(e){}
   v.muted=false;
   const p=v.play();
@@ -868,7 +791,7 @@ function tentarAutoplaySomOferta(){
     p.catch(()=>{
       v.muted=true;
       v.play().catch(()=>{});
-      if(b)b.textContent='🔇 Ativar som';
+      if(b)b.textContent='🔇 Toque para ouvir a Sofia';
     });
   }
 }
@@ -884,14 +807,6 @@ function replayVidOferta(){
   try{v.currentTime=0;}catch(e){}
   v.play().catch(()=>{});
 }
-// IMPORTANTE: o vídeo NÃO deve iniciar sozinho ao carregar a página — a
-// seção "soferta" começa com display:none (só o usuário vê depois de
-// terminar o quiz). Um disparo aqui no load tocaria o vídeo escondido em
-// segundo plano, e quando a pessoa finalmente chegasse na oferta o vídeo já
-// estaria pela metade (ou acabado). Por isso o autoplay foi removido do
-// <video> e tentarAutoplaySomOferta() só é chamado dentro de irOferta(),
-// no momento exato em que a seção fica visível.
-
 function goLocal(){
   const dia=document.getElementById('fdtDia').value.trim();
   const mes=document.getElementById('fdtMes').value.trim();
@@ -929,11 +844,13 @@ function goLocal(){
 }
 
 function goContato(){
+  const vs=document.getElementById('vidOferta');
+  if(vs&&vs.preload!=='auto'){vs.preload='auto';vs.load();}
   const ci=document.getElementById('fci').value.trim();
   const es=document.getElementById('fes').value.trim();
   if(!ci){document.getElementById('fci').classList.add('err');document.getElementById('fci').focus();return;}
   document.getElementById('fci').classList.remove('err');
-  px('Etapa4_Local',{cidade:ci,estado:es});
+  px('Etapa4_Local');
   show('s4');
 }
 
@@ -1098,74 +1015,45 @@ function result(nome,data){
   const area1Calc=area1Meta.calc(sg,nv);
   const area2Calc=area2Meta.calc(sg,nv);
 
-  // REVELAÇÃO 1 — Número de Vida e missão (nome inserido diretamente, cruzado com o signo)
-  const card1=document.createElement('div');
-  card1.className='revcard a2';
-  card1.innerHTML=
-    `<div class="revh"><div class="revnum">1</div><div><div class="revtit">${pn}, seu Número de Vida é ${nv}</div><div class="revsub">E isso diz muito sobre sua missão</div></div></div>`+
-    `<div class="revbody"><div class="vinheta">◆ ${propData.t}</div><div class="vinheta">✦ Isso bate com sua energia de ${sg}: ${signTouch(sg)}</div></div>`;
-  wrap.appendChild(card1);
-
-  // REVELAÇÃO 2 — primeira área escolhida, cruzada com o Número de Vida
-  const card2=document.createElement('div');
-  card2.className='revcard a3';
-  card2.innerHTML=
-    `<div class="revh"><div class="revnum">2</div><div><div class="revtit">Sobre ${area1Label}</div><div class="revsub">${sg} — o que isso revela sobre você agora</div></div></div>`+
-    `<div class="revbody"><div class="vinheta">◆ ${area1Calc.t}</div><div class="vinheta">✦ Seu Número de Vida ${nv} confirma: ${area1Calc.n}</div></div>`;
-  wrap.appendChild(card2);
-
-  // REVELAÇÃO 3 — segunda área escolhida, cruzada com o Número de Vida
-  const card3=document.createElement('div');
-  card3.className='revcard a4';
-  card3.innerHTML=
-    `<div class="revh"><div class="revnum">3</div><div><div class="revtit">Sobre ${areaLabelMap[area2Chave]}</div><div class="revsub">Informações importantes sobre o seu momento</div></div></div>`+
-    `<div class="revbody"><div class="vinheta">◆ ${area2Calc.t}</div><div class="vinheta">✦ Seu Número de Vida ${nv} confirma: ${area2Calc.n}</div></div>`;
-  wrap.appendChild(card3);
+  // Amostra: cada revelação começa uma frase e para no cadeado
+  const trecho=t=>{const w=String(t).split(/\s+/);return w.slice(0,Math.min(12,Math.ceil(w.length/2))).join(' ').replace(/[.,;:!?—–-]+$/,'')+'…';};
+  [
+    ['Sua energia de '+sg,'você '+signTouch(sg).replace(/^você /i,'')],
+    ['Sobre '+area1Label,area1Calc.t],
+    ['Sobre '+areaLabelMap[area2Chave],area2Calc.t]
+  ].forEach(([tit,txt],i)=>{
+    const card=document.createElement('div');
+    card.className='revcard';
+    const frase=trecho(txt);
+    card.innerHTML=
+      `<div class="revh"><div class="revnum">${i+1}</div><div class="revtit">${tit}</div></div>`+
+      `<div class="revbody"><div class="corte">${frase.charAt(0).toUpperCase()+frase.slice(1)}</div><div class="cad"><i></i><i></i><b>🔒 Continua no seu mapa completo</b></div></div>`;
+    wrap.appendChild(card);
+  });
 
   // Link checkout com e-mail
   let em='';
   try{em=JSON.parse(localStorage.getItem('ca')||'{}').email||'';}catch(e){}
   const url=CK+(em?((CK.includes('?')?'&':'?')+'email='+encodeURIComponent(em)+'&nome='+encodeURIComponent(pn)):'');
-  document.querySelectorAll('#soferta a[href*="cakto"]').forEach(a=>{
+  document.querySelectorAll('#sr a[href*="cakto"], #exitCta').forEach(a=>{
     a.href=url;
-    // Fix dedup: so anexa o listener se ainda nao tiver sido marcado (mesma flag que irOferta() usa)
+    // Fix dedup: so anexa o listener se ainda nao tiver sido marcado (mesma flag que result() usa)
     if(!a.dataset.ckEvt){
       a.dataset.ckEvt='1';
       // InitiateCheckout NAO e mais disparado aqui: a Cakto ja dispara esse
       // evento nativamente ao carregar a propria pagina de checkout (mesmo
       // Pixel ID), e disparar tambem aqui duplicava a contagem no Meta.
       // Mantido apenas o aviso interno (n8n) de que o checkout foi iniciado.
-      a.addEventListener('click',()=>{notificarIniciouCheckout();});
+      a.addEventListener('click',()=>{px('CliqueComprar');notificarIniciouCheckout();});
     }
   });
 
   show('sr');
-  if(window._initSrCanvas)window._initSrCanvas();
-}
-
-function irOferta(){
-  px('QuerMapaCompleto');
-  // Cria uma entrada de historico artificial: sem isso, o "voltar" do navegador
-  // sai da pagina direto e o listener de popstate abaixo nunca dispara de verdade.
+  window._srT=Date.now();
+  // voltar do navegador abre o aviso de saida em vez de sair direto
   try{history.pushState({tela:'oferta'},'',location.href);}catch(e){}
-  // ViewContent = pessoa viu a oferta (conversão de funil quente)
   if(typeof fbq!=='undefined')fbq('track','ViewContent',{content_name:'Mapa Astral Completo',value:97.00,currency:'BRL'});
-  show('soferta');
-  if(window._initOfertaCanvas)window._initOfertaCanvas();
-  // Som ligado por padrão (pedido da Ju); cai pro mudo só se o navegador bloquear.
-  if(typeof tentarAutoplaySomOferta==='function')tentarAutoplaySomOferta();
-  // Garante o aviso interno (n8n) em todos os links do Cakto.
-  // InitiateCheckout do Meta NAO e disparado aqui de proposito: a Cakto ja
-  // dispara esse evento nativamente ao carregar a propria pagina de checkout
-  // (mesmo Pixel ID), e disparar tambem aqui duplicava a contagem no Meta.
-  document.querySelectorAll('a[href*="cakto"]').forEach(a=>{
-    if(!a.dataset.ckEvt){
-      a.dataset.ckEvt='1';
-      a.addEventListener('click',()=>{
-        notificarIniciouCheckout();
-      });
-    }
-  });
+  tentarAutoplaySomOferta();
 }
 
 // ══ SIGNO + NÚMERO DE VIDA ══
@@ -1225,7 +1113,8 @@ const padr=sg=>({'Áries':{t:'Você começa tudo com força total e perde o fôl
   let shown=false;
   function showExit(){
     if(shown)return;
-    const oferta=document.getElementById('soferta');
+    if(!window._srT||Date.now()-window._srT<20000)return; // nunca cobre o video logo de cara
+    const oferta=document.getElementById('sr');
     if(!oferta||!oferta.classList.contains('on'))return; // só na tela de oferta
     shown=true;
     document.getElementById('exitPopup').style.display='flex';
@@ -1233,12 +1122,12 @@ const padr=sg=>({'Áries':{t:'Você começa tudo com força total e perde o fôl
   }
   // Desktop: mouse saindo pelo topo da viewport
   document.addEventListener('mouseout',e=>{
-    if(e.clientY<=0)showExit();
+    if(e.clientY<=0&&!e.relatedTarget)showExit();
   });
   // Mobile/desktop: usuário aperta "voltar" no navegador — reforça a entrada de
   // história (senão o segundo "voltar" sai da página sem mostrar o popup de novo)
   window.addEventListener('popstate',()=>{
-    const oferta=document.getElementById('soferta');
+    const oferta=document.getElementById('sr');
     if(oferta&&oferta.classList.contains('on')){
       try{history.pushState({tela:'oferta'},'',location.href);}catch(e){}
     }
@@ -1257,10 +1146,10 @@ function closeExitPopup(){
 (function(){
   const exitCta=document.getElementById('exitCta');
   if(!exitCta)return;
-  // Marca ckEvt ANTES de irOferta() rodar, pra evitar que o loop generico dela
-  // (document-wide, a[href*="cakto"]) anexe um segundo listener neste mesmo botao.
+  // Marca ckEvt ANTES de result() rodar, pra evitar que o loop generico
+  // (a[href*="cakto"]) anexe um segundo listener neste mesmo botao.
   exitCta.dataset.ckEvt='1';
-  // InitiateCheckout do Meta NAO e mais disparado aqui — ver nota em irOferta().
+  // InitiateCheckout do Meta NAO e mais disparado aqui — ver nota em result().
   exitCta.addEventListener('click',()=>{
     notificarIniciouCheckout();
   });
